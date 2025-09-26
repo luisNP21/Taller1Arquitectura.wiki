@@ -1,10 +1,4 @@
-# Actividad 2 – Revisión autocrítica (Calidad)
 
-A continuación evaluamos el proyecto frente a los **atributos de calidad** vistos en clase —**usabilidad, compatibilidad, rendimiento y seguridad**— indicando **qué ya cumple**, **qué mejoramos** en esta iteración (migración a CBV y orden de URLs), y **qué falta por invertir** (acciones priorizadas).
-
-> Nota: En esta sección **no** abordamos patrones de diseño; eso se documentará en las actividades 3 y 4.
-
----
 
 ## 1) Resumen de mejoras aplicadas en esta entrega
 
@@ -39,11 +33,6 @@ A continuación evaluamos el proyecto frente a los **atributos de calidad** vist
 * **CBV + contextos explícitos**: vistas como `VerStockView` generan un contexto claro (`referencias`, `modelos`, `selecciones_*`), y el template se simplifica.
 * **Manejo de errores de CSRF**: vista `csrf_failure` con plantilla dedicada para mensajes más entendibles.
 
-### Inversión pendiente (prioridad)
-
-* Formularios con **ayuda contextual** y validaciones visibles (client-side ligeras + server-side).
-* **Componentes reutilizables** (fragmentos de template) para tarjetas de categoría, tablas y formularios.
-* **Paginación** en listados largos (stock y pedidos) para mejorar lectura.
 
 ---
 
@@ -60,11 +49,6 @@ A continuación evaluamos el proyecto frente a los **atributos de calidad** vist
 * **Sustitución de `pdf2image` por `fitz`**: reduce fricción de instalación entre Windows/macOS/Linux.
 * Limpieza de imports y dependencias redundantes en `views.py`.
 
-### Inversión pendiente (prioridad)
-
-* Añadir **tests de smoke** en CI (mínimos) para asegurar que el stack corre en entornos limpios.
-* Revisión de **encoding/regionalización** (formatos de fecha/hora y moneda si aplica).
-
 ---
 
 ## 4) Rendimiento
@@ -80,11 +64,6 @@ A continuación evaluamos el proyecto frente a los **atributos de calidad** vist
 * **Render de PDF con fitz a pixmap** (DPI controlado) antes de pasar a OpenCV; evita procesos externos.
 * Filtros de stock construidos con `QuerySet` y condiciones **opcionales** (solo filtra lo necesario).
 
-### Inversión pendiente (prioridad)
-
-* **Índices** en modelo `Zapato` sobre campos de filtro (`referencia`, `modelo`, `estado`, `talla`, `color`) para acelerar `WHERE`.
-* **Paginación** y/o **lazy-loading** en stock/pedidos.
-* Medir y, si es necesario, comprimir imágenes QR generadas.
 
 ---
 
@@ -101,12 +80,6 @@ A continuación evaluamos el proyecto frente a los **atributos de calidad** vist
 
 * Endurecemos el parser del QR (sanitización básica del JSON, manejo de excepciones) y **no confiamos** ciegamente en el contenido del código QR.
 
-### Inversión pendiente (prioridad)
-
-* **Permisos por rol** (p. ej., staff/admin para rutas de inventario y cambios de estado).
-* **Límites de tamaño** y extensión en uploads (configurar `DATA_UPLOAD_MAX_MEMORY_SIZE`, validadores del `Form`).
-* **CSP/Seguridad HTTP** (cabeceras como `SECURE_*`, `X-Content-Type-Options`, `X-Frame-Options`), sobre todo en despliegue.
-* **Constraints en modelos** (Choices estrictos para `estado`, `sexo`; `unique_together` para claves naturales; `validators`).
 
 ---
 
@@ -118,27 +91,5 @@ A continuación evaluamos el proyecto frente a los **atributos de calidad** vist
 * **Seguridad**: `LoginRequiredMixin` en vistas internas, CSRF tokens en formularios, validación/try-except en upload y parsing QR.
 
 ---
-
-## 7) Priorización de inversión (quick wins → estratégicas)
-
-1. **Quick wins**
-
-   * Paginación en **stock** y **pedidos**.
-   * Índices en campos de filtro de `Zapato`.
-   * Validadores de archivo (tipo y tamaño) en `QRFileUploadForm`.
-
-2. **Medio plazo**
-
-   * Permisos/roles (p. ej., `django-guardian` o permisos de `Group`).
-   * Constraints y `choices` en modelos para evitar estados inválidos.
-
-3. **Estratégico**
-
-   * Tests (unit y de integración básicos) y CI.
-   * Endurecimiento de cabeceras de seguridad y configuración de despliegue.
-
----
-
-### Conclusión
 
 Con la migración a **CBV** y el **orden de URLs**, ya avanzamos en **mantenibilidad** y **consistencia** del proyecto. Eliminamos una dependencia nativa (Poppler) mejorando **compatibilidad** y **rendimiento** para el equipo. La **usabilidad** se fortaleció con feedbacks y filtros persistentes. Para cerrar la brecha hacia un nivel “bien desarrollado”, recomendamos invertir en **permisos por rol**, **paginación/índices**, **validaciones/constraints** y **seguridad de despliegue**.
