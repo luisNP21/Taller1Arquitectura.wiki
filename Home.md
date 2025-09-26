@@ -9,7 +9,7 @@ En resumen, el resultado es un **MVP** que demuestra el flujo principal (pedido 
 ## Índice
 
 
-- [Actividad 1 – Repositorio en GitHub](https://github.com/Maocampog1/DjangoArquitectura.git)
+- [Actividad 1 – Repositorio en GitHub](https://github.com/luisNP21/Taller1Arquitectura.git)
 - [Actividad 2 – Revisión autocrítica (Calidad)](docs/actividad-2-calidad.md)
 - [Actividad 3 – Inversión de Dependencias](docs/actividad-3-inversion-dependencias.md)
 - [Actividad 4 – Patrón de diseño en Python](docs/actividad-4-patron-python.md)
