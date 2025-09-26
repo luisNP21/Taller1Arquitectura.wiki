@@ -1,4 +1,3 @@
-# Patrón de Diseño en Python
 
 ## Patrón elegido: **Facade (Fachada)** y **Adapter**.
 
