@@ -18,7 +18,7 @@ Los resultados permiten:
 ### Vista de búsqueda
 - Se creó la clase `BuscarProductosView` basada en **Class-Based Views (CBV)**.
 - Se aplicó **LoginRequiredMixin** para restringir acceso a usuarios autenticados.
-- Se aprovecharon consultas con `Q` para permitir búsqueda flexible (referencia, modelo, color, sexo).
+- Se aprovecharon consultas con `Q` para permitir búsqueda flexible (referencia, modelo, sexo).
 
 ### Plantilla de resultados
 - Nueva plantilla `buscar_productos.html`.
