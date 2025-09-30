@@ -4,7 +4,6 @@
 Se añadió una barra de búsqueda global que permite localizar productos por:
 - Referencia
 - Modelo
-- Color
 - Sexo (Hombre/Mujer)
 
 Los resultados permiten:
