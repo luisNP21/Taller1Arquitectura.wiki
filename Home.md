@@ -16,4 +16,3 @@ En resumen, el resultado es un **MVP** que demuestra el flujo principal (pedido 
 - [Actividad 5 – Patrones de diseño en Django](https://github.com/luisNP21/Taller1Arquitectura/wiki/Actividad-5-%E2%80%93-Aplicaci%C3%B3n-de-patrones-de-dise%C3%B1o-en-Django)
 - [BONO – Nueva funcionalidad con patrones](https://github.com/luisNP21/Taller1Arquitectura/wiki/Bono)
 
-```
